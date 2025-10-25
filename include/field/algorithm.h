@@ -12,8 +12,8 @@ void Foreach(T&& object, Func func, std::index_sequence<I...>) {
 }
 
 template <typename T, typename Func, std::size_t... I>
-void ForeachName(T&& object, Func func, std::index_sequence<I...>) {
-  (func(FieldName<std::remove_cvref_t<T>, I>()), ...);
+void ForeachName(Func func, std::index_sequence<I...>) {
+  (func(FieldName<T, I>()), ...);
 }
 
 template <typename T, typename Func, std::size_t... I>
@@ -37,9 +37,9 @@ void Foreach(T&& object, Func func) {
 }
 
 template <typename T, typename Func>
-void ForeachName(T&& object, Func func) {
-  impl::ForeachName(std::forward<T>(object), func,
-                    std::make_index_sequence<Size<std::remove_cv_t<T>>()>{});
+void ForeachName(Func func) {
+  impl::ForeachName<T>(func,
+                       std::make_index_sequence<Size<std::remove_cv_t<T>>()>{});
 }
 
 template <typename T, typename Func>
